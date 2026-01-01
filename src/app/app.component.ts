@@ -1,12 +1,37 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+interface Expense {
+  title: string;
+  amount: number;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'angular-expense-tracker';
+  title = '';
+  amount!: number;
+  expenses: Expense[] = [];
+
+  addExpense() {
+    if (this.title && this.amount > 0) {
+      this.expenses.push({ title: this.title, amount: this.amount });
+      this.title = '';
+      this.amount = 0;
+    }
+  }
+
+  deleteExpense(index: number) {
+    this.expenses.splice(index, 1);
+  }
+
+  getTotal(): number {
+    return this.expenses.reduce((sum, e) => sum + e.amount, 0);
+  }
 }
